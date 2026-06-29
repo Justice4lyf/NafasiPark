@@ -1,0 +1,59 @@
+/* ============================================================
+   NafasiPark - darkmode.css
+   Active only when <html> or <body> has class "dark-mode".
+   Re-maps the palette variables from style.css.
+   Palette: Lavender Grey #8693AB · Pale Sky #BDD4E7 · Shadow Grey #212227
+            Dim Grey #637074 · Powder Blue #AAB9CF
+   ============================================================ */
+
+html.dark-mode, body.dark-mode,
+html.dark-mode body {
+  --bg:        #212227;   /* Shadow Grey */
+  --bg-2:      #2a2c33;
+  --card:      #2a2c33;
+  --card-2:    #34373f;
+  --text:      #eef2f7;
+  --muted:     #aab9cf;   /* Powder Blue */
+  --border:    #3b3e47;
+  --shadow:    0 10px 34px rgba(0, 0, 0, 0.45);
+
+  /* In dark mode the accent is a light palette tone, so text on it
+     must be dark (Shadow Grey) to stay readable. */
+  --pink:      #aab9cf;   /* Powder Blue */
+  --pink-2:    #bdd4e7;   /* Pale Sky (hover) */
+  --pink-soft: rgba(170, 185, 207, 0.16);
+  --on-accent: #212227;
+
+  --green:     #7fb79a;
+  --amber:     #d3a574;
+  --blue:      #9bb4d6;
+}
+
+html.dark-mode body,
+body.dark-mode {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Toggle icon swap */
+html.dark-mode .theme-toggle .t-sun { display: none; }
+html.dark-mode .theme-toggle .t-moon { display: inline; }
+
+/* Brand accent text uses the accent variable so it reads as Pale Sky in dark */
+html.dark-mode .brand-text strong,
+html.dark-mode .eyebrow { color: var(--pink-2); }
+
+/* Badges / pills tuned for the dark palette */
+html.dark-mode .slot-pill { background: rgba(127,183,154,.18); color: #a8d8c0; }
+html.dark-mode .slot-pill.low { background: rgba(211,165,116,.18); color: #e2bd93; }
+html.dark-mode .badge-active { background: rgba(155,180,214,.20); color: #c3d4ec; }
+html.dark-mode .badge-completed, html.dark-mode .badge-paid { background: rgba(127,183,154,.20); color: #a8d8c0; }
+html.dark-mode .badge-due, html.dark-mode .badge-pending { background: rgba(211,165,116,.20); color: #e2bd93; }
+html.dark-mode .badge-cancelled { background: rgba(170,185,207,.18); color: #cdd7e6; }
+
+html.dark-mode .flash-success { background: rgba(127,183,154,.16); color: #a8d8c0; }
+html.dark-mode .flash-error   { background: rgba(211,165,116,.16); color: #e2bd93; }
+html.dark-mode .flash-info    { background: rgba(155,180,214,.16); color: #c3d4ec; }
+
+html.dark-mode .auth-form-side { background: var(--bg); }
+html.dark-mode .policy-banner { background: linear-gradient(120deg, rgba(170,185,207,.12), rgba(134,147,171,.10)); }
